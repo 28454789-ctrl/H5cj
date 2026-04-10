@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>住宅以旧换新 - 新疆天城房地产</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            line-height: 1.6;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(180deg, rgba(15, 52, 96, 0.85) 0%, rgba(22, 33, 62, 0.85) 100%), url('10.jpg') center/cover no-repeat;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #ffd700;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .hero-timer {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(233, 69, 96, 0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .hero-timer span {
+            color: #e94560;
+        }
+
+        .advantages { padding: 40px 0; }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #e94560 0%, #ff6b6b 100%);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(233, 69, 96, 0.2);
+            border-color: rgba(233, 69, 96, 0.3);
+        }
+
+        .advantage-icon { font-size: 48px; margin-bottom: 15px; }
+        .advantage-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #e94560; }
+        .advantage-desc { font-size: 14px; color: #ccc; line-height: 1.5; }
+
+        .policy { padding: 40px 0; }
+        .policy-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .policy-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .policy-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .policy-icon { font-size: 28px; margin-right: 15px; flex-shrink: 0; }
+        .policy-content h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+        .policy-content p { font-size: 14px; color: #ccc; line-height: 1.6; }
+        .policy-highlight { color: #ffd700; font-weight: 600; }
+
+        .process { padding: 40px 0; }
+        .process-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .process-step {
+            flex: 0 0 calc(50% - 8px);
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2) 0%, rgba(255, 107, 107, 0.1) 100%);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 15px;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 10px;
+        }
+
+        .step-title { font-size: 15px; font-weight: 600; color: #fff; }
+
+        .conditions { padding: 30px 0; }
+        .condition-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .condition-item { display: flex; align-items: center; margin-bottom: 15px; font-size: 14px; color: #ccc; }
+        .condition-item:last-child { margin-bottom: 0; }
+        .condition-icon { color: #e94560; margin-right: 10px; font-size: 18px; }
+
+        .form-section { padding: 40px 0; margin-top: 20px; }
+        .form-card {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%);
+            border: 2px solid rgba(233, 69, 96, 0.3);
+            border-radius: 25px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .form-title { text-align: center; font-size: 26px; font-weight: 700; margin-bottom: 10px; color: #fff; position: relative; z-index: 1; }
+        .form-subtitle { text-align: center; font-size: 14px; color: #ccc; margin-bottom: 30px; position: relative; z-index: 1; }
+        .form-group { margin-bottom: 20px; position: relative; z-index: 1; }
+        .form-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #fff; }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder { color: rgba(255, 255, 255, 0.5); }
+        .form-input:focus { border-color: #e94560; background: rgba(255, 255, 255, 0.15); box-shadow: 0 0 20px rgba(233, 69, 96, 0.3); }
+
+        .form-btn {
+            width: 100%;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(233, 69, 96, 0.5); }
+        .form-btn:active { transform: translateY(-1px); }
+
+        .footer { padding: 40px 0 20px; text-align: center; }
+        .footer-logo { font-size: 24px; font-weight: 700; margin-bottom: 15px; color: #fff; }
+        .footer-info { font-size: 14px; color: #ccc; margin-bottom: 10px; }
+        .footer-tel { font-size: 20px; font-weight: 700; color: #e94560; margin: 15px 0; }
+        .footer-copy { font-size: 12px; color: #999; }
+
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-modal.active { display: flex; }
+        .success-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid #e94560;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .success-icon { font-size: 60px; margin-bottom: 20px; animation: bounce 0.5s ease; }
+        .success-title { font-size: 24px; font-weight: 700; margin-bottom: 15px; color: #fff; }
+        .success-text { font-size: 16px; color: #ccc; margin-bottom: 25px; line-height: 1.6; }
+        .success-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading.active { display: flex; }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #e94560;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .advantage-grid { grid-template-columns: 1fr; }
+            .process-step { flex: 0 0 100%; }
+            .form-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-badge">限时优惠</div>
+            <h1>住宅以旧换新</h1>
+            <p>无忧置换 · 政策叠加 · 全程代办 · 兜底保障</p>
+            <div class="hero-timer">⏰ 活动截止：<span>2026年8月30日</span></div>
+        </div>
+
+        <div class="advantages">
+            <div class="section-title">四大核心优势</div>
+            <div class="advantage-grid">
+                <div class="advantage-card"><span class="advantage-icon">🏠</span><div class="advantage-title">无忧置换</div><div class="advantage-desc">旧房售房款直接抵减新房款</div></div>
+                <div class="advantage-card"><span class="advantage-icon">📋</span><div class="advantage-title">政策叠加</div><div class="advantage-desc">个税全额退税、公积金上浮30%</div></div>
+                <div class="advantage-card"><span class="advantage-icon">🤝</span><div class="advantage-title">全程代办</div><div class="advantage-desc">专业团队7步一站式服务</div></div>
+                <div class="advantage-card"><span class="advantage-icon">🛡️</span><div class="advantage-title">兜底保障</div><div class="advantage-desc">180天售出周期承诺</div></div>
+            </div>
+        </div>
+
+        <div class="policy">
+            <div class="section-title">优惠政策详情</div>
+            <div class="policy-card">
+                <div class="policy-item"><span class="policy-icon">💰</span><div class="policy-content"><h4>个税全额退税</h4><p>换购住房者，<span class="policy-highlight">个人所得税全额退还</span></p></div></div>
+                <div class="policy-item"><span class="policy-icon">📊</span><div class="policy-content"><h4>公积金贷款额度上浮30%</h4><p>普通住宅公积金贷款额度<span class="policy-highlight">上浮30%</span></p></div></div>
+                <div class="policy-item"><span class="policy-icon">🎁</span><div class="policy-content"><h4>家装补贴15%</h4><p>自治区23类家装产品补贴<span class="policy-highlight">15%</span>（上限2000元）</p></div></div>
+            </div>
+        </div>
+
+        <div class="process">
+            <div class="section-title">7步一站式服务</div>
+            <div class="process-steps">
+                <div class="process-step"><div class="step-number">1</div><div class="step-title">免费评估</div></div>
+                <div class="process-step"><div class="step-number">2</div><div class="step-title">签约挂牌</div></div>
+                <div class="process-step"><div class="step-number">3</div><div class="step-title">宣传推广</div></div>
+                <div class="process-step"><div class="step-number">4</div><div class="step-title">带看洽谈</div></div>
+                <div class="process-step"><div class="step-number">5</div><div class="step-title">签约过户</div></div>
+                <div class="process-step"><div class="step-number">6</div><div class="step-title">手续代办</div></div>
+                <div class="process-step"><div class="step-number">7</div><div class="step-title">交房入住</div></div>
+            </div>
+        </div>
+
+        <div class="conditions">
+            <div class="section-title">参与条件</div>
+            <div class="condition-list">
+                <div class="condition-item"><span class="condition-icon">✓</span><span>旧房产权清晰、无查封抵押</span></div>
+                <div class="condition-item"><span class="condition-icon">✓</span><span>同城置换（同一城市范围内）</span></div>
+                <div class="condition-item"><span class="condition-icon">✓</span><span>新旧房同时签约（一次性办理）</span></div>
+                <div class="condition-item"><span class="condition-icon">✓</span><span>活动期间内完成置换手续</span></div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-card">
+                <div class="form-title">立即报名</div>
+                <div class="form-subtitle">专业顾问1小时内联系您</div>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label class="form-label">您的姓名</label>
+                        <input type="text" class="form-input" id="name" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">手机号码</label>
+                        <input type="tel" class="form-input" id="phone" placeholder="请输入您的手机号码" maxlength="11" required>
+                    </div>
+                    <button type="submit" class="form-btn">提交报名</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-logo">新疆天城房地产开发有限公司</div>
+            <div class="footer-info">专业房地产开发商 · 值得信赖</div>
+            <div class="footer-tel">📞 18997715088 唐女士</div>
+            <div class="footer-info">📧 contact@tianchengre.com</div>
+            <div class="footer-copy">© 2026 新疆天城房地产开发有限公司 版权所有</div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading"><div class="loading-spinner"></div></div>
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <div class="success-title">报名成功！</div>
+            <div class="success-text">感谢您的报名，我们的专业顾问将在1小时内联系您</div>
+            <button class="success-btn" onclick="closeModal()">确定</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== 已全部替换为你最新的正确参数 =====
+        const APP_ID = 'cli_a95c938d52f95cbb';
+        const APP_SECRET = 'fxuFNvMQ0eWTwMSIiDpMygmhe0FsoFX0';
+        const APP_TOKEN = 'DxgrbI1ZdahJTosOiwKc9gEOnfd';
+        const TABLE_ID = 'tbl8dHB5rCq5Dl6N';
+        const BITABLE_URL = `https://open.feishu.cn/open-apis/bitable/v1/apps/${APP_TOKEN}/tables/${TABLE_ID}/records`;
+
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!/^1[3-9]\d{9}$/.test(phone)) {
+                alert('请输入正确的手机号码');
+                return;
+            }
+
+            document.getElementById('loading').classList.add('active');
+
+            try {
+                // 获取token
+                const tokenRes = await fetch('https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ app_id: APP_ID, app_secret: APP_SECRET })
+                });
+                const tokenData = await tokenRes.json();
+                const token = tokenData.tenant_access_token;
+
+                // 提交到多维表格
+                const res = await fetch(BITABLE_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        fields: {
+                            "姓名": name,
+                            "电话": phone
+                        }
+                    })
+                });
+
+                const result = await res.json();
+                document.getElementById('loading').classList.remove('active');
+
+                if (result.code === 0) {
+                    document.getElementById('successModal').classList.add('active');
+                    document.getElementById('signupForm').reset();
+                } else {
+                    alert('提交失败：' + result.msg);
+                }
+            } catch (err) {
+                document.getElementById('loading').classList.remove('active');
+                alert('提交出错，请检查网络或权限');
+                console.error(err);
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        document.getElementById('phone').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').slice(0, 11);
+        });
+    </script>
+</body>
+</html>
